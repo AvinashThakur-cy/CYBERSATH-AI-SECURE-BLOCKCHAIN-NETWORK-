@@ -10,9 +10,10 @@ CYBERSATHI is a blockchain security operations dashboard with a FastAPI backend,
    `py -m venv .venv` and `.venv\Scripts\activate`
 2. Install dependencies:
    `pip install -r requirements.txt`
-3. Start the app by double-clicking `start.bat`, or run:
-   `uvicorn app.main:app --reload --host 127.0.0.1 --port 8000`
-4. Open http://127.0.0.1:8000/ (the API is intentionally local and makes no external network calls).
+3. Double-click `start.bat`. It starts the backend (or reuses a healthy one), waits for its health check, and opens the dashboard at http://127.0.0.1:8000/.
+4. Keep the CYBERSATHI Backend window open while using the dashboard. Open the dashboard through the URL above rather than opening `templates/index.html` directly.
+
+For development, run `uvicorn app.main:app --reload --host 127.0.0.1 --port 8000` and open http://127.0.0.1:8000/. The API is intentionally local and makes no external network calls.
 
 ## Deploy a public demo with Railway
 
