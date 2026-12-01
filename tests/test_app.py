@@ -42,6 +42,7 @@ def test_dashboard_modules_are_actionable():
     client = TestClient(app)
     dashboard = client.get('/api/dashboard')
     module = client.get('/api/modules/wallet-intelligence')
+    vulnerability_module = client.get('/api/modules/vulnerability-management')
     invalid_module = client.get('/api/modules/not-a-module')
     invalid_action = client.post('/api/actions', json={'action': 'not-an-action'})
     assert dashboard.status_code == 200
@@ -49,6 +50,8 @@ def test_dashboard_modules_are_actionable():
     assert dashboard.json()['data_mode'] == 'illustrative_demo'
     assert module.status_code == 200
     assert module.json()['module']['label'] == 'Wallet Intelligence'
+    assert vulnerability_module.status_code == 200
+    assert vulnerability_module.json()['module']['label'] == 'Vulnerability Management'
     assert invalid_module.status_code == 404
     assert invalid_action.status_code == 422
 

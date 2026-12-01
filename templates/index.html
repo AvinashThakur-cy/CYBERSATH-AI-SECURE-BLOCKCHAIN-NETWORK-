@@ -3,83 +3,405 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="CYBERSATHI blockchain security operations console" />
-    <title>CYBERSATHI | Blockchain Security Operations</title>
-    <link rel="stylesheet" href="/static/styles.css?v=20261029-1" />
+    <meta name="description" content="CYBERSATHI AI-driven secure blockchain network command center." />
+    <title>CYBERSATHI | AI-Driven Secure Blockchain Network</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20261202-9" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar" id="sidebar">
-        <div class="brand"><div class="brand-mark"><span></span><span></span><span></span></div><div><strong>CYBERSATHI</strong><small>Blockchain defense</small></div></div>
-        <div class="sidebar-label">Operations</div>
-        <nav class="nav-links" aria-label="Security modules
-        ">
-          <button class="nav-link active" data-module="overview"><span class="nav-icon">◈</span>Command center</button>
-          <button class="nav-link" data-module="threat-intelligence"><span class="nav-icon">◎</span>Threat intelligence</button>
-          <button class="nav-link" data-module="attack-investigation"><span class="nav-icon">⌕</span>Attack investigation</button>
-          <button class="nav-link" data-module="blockchain-explorer"><span class="nav-icon">◇</span>Blockchain explorer</button>
-          <button class="nav-link" data-module="node-management"><span class="nav-icon">▣</span>Node management</button>
-          <button class="nav-link" data-module="wallet-intelligence"><span class="nav-icon">◌</span>Wallet intelligence</button>
-          <button class="nav-link" data-module="incident-response"><span class="nav-icon">!</span>Incident response</button>
-          <button class="nav-link" data-module="attack-dna"><span class="nav-icon">⌬</span>Attack DNA</button>
-          <button class="nav-link" data-module="ai-copilot"><span class="nav-icon">✦</span>AI copilot</button>
-        </nav>
-        <div class="sidebar-footer"><span class="online-dot demo-dot"></span><span>Illustrative demo data</span><code>v2.0.0</code></div>
-      </aside>
-
-      <main class="main-panel">
-        <header class="topbar">
-          <div class="mobile-brand"><button class="icon-btn" id="menuToggle" aria-label="Open navigation">☰</button><span>CYBERSATHI</span></div>
-          <div class="page-heading"><span class="kicker">Blockchain security / <span id="breadcrumb">Overview</span></span><h1 id="pageTitle">Security observatory</h1></div>
-          <div class="topbar-actions"><span class="last-sync" id="lastSync">Waiting for telemetry</span><button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐</button><button class="icon-btn" id="commandToggle" type="button" aria-label="Open command palette">⌘</button><button class="report-btn" id="reportButton" type="button">Export JSON <span>↗</span></button><button class="report-btn pdf-btn" id="pdfButton" type="button">Export PDF <span>↓</span></button></div>
-        </header>
-        <div class="status-banner" id="statusBanner" role="status"><span class="status-dot"></span><span id="statusText">Loading illustrative dashboard data...</span></div>
-
-        <section class="hero-row">
-          <div class="hero-copy"><span class="kicker accent">Security observatory / demo snapshot</span><h2>Trust, traced to<br /><em>the signal.</em></h2><p id="briefCopy">Loading the sample dashboard snapshot. This console does not connect to a live blockchain.</p><div class="hero-actions"><button class="primary-btn" data-action="run-scan">Review sample snapshot <span>→</span></button><button class="text-btn" data-module="incident-response">Review incidents <span>↗</span></button></div></div>
-          <div class="posture-card"><div class="card-top"><span>Sample threat posture</span><span class="posture-badge" id="threatLevel">--</span></div><div class="score-ring" id="scoreRing" role="img" aria-label="Security score"><div><strong id="securityScore">--</strong><small>/ 100</small></div></div><div class="score-meta"><span>Security score</span><span id="scoreDelta">Illustrative data</span></div></div>
-        </section>
-
-        <section class="kpi-grid" aria-label="Security metrics">
-          <article class="kpi-card"><span class="kpi-label">Sample chain health</span><strong id="blockchainHealth">--</strong><small class="positive">Illustrative indicator</small></article>
-          <article class="kpi-card"><span class="kpi-label">Sample prediction</span><strong id="predictionConfidence">--</strong><small>Illustrative confidence</small></article>
-          <article class="kpi-card"><span class="kpi-label">Nodes in sample</span><strong id="liveNodes">--</strong><small>Illustrative count</small></article>
-          <article class="kpi-card"><span class="kpi-label">Sample incidents</span><strong id="activeIncidents">--</strong><small class="warning">Review this demo queue</small></article>
-          <article class="kpi-card"><span class="kpi-label">Flagged sample wallets</span><strong id="flaggedWallets">--</strong><small>Of <span id="monitoredWallets">--</span> in sample</small></article>
-        </section>
-
-        <section class="analysis-workbench" aria-labelledby="analysisTitle">
-          <div class="workbench-heading"><div><span class="kicker accent">Local analysis</span><h2 id="analysisTitle">Check a URL, email, or password</h2><p>Heuristic checks only—not a reputation lookup or a guarantee of safety. Passwords are evaluated by the local service and are never saved.</p></div><span class="panel-tag">Heuristic rules</span></div>
-          <div class="analysis-grid">
-            <form class="analysis-card" data-analysis-type="url">
-              <label for="urlInput">URL safety</label><input id="urlInput" name="url" type="url" placeholder="https://example.com" autocomplete="url" required maxlength="2048" />
-              <button class="primary-btn analysis-submit" type="submit">Analyze URL <span>→</span></button><p class="analysis-status" aria-live="polite"></p><div class="analysis-result hidden" aria-live="polite"></div>
-            </form>
-            <form class="analysis-card" data-analysis-type="email">
-              <label for="emailInput">Email reputation</label><input id="emailInput" name="email" type="email" placeholder="name@example.com" autocomplete="email" required maxlength="320" />
-              <button class="primary-btn analysis-submit" type="submit">Analyze email <span>→</span></button><p class="analysis-status" aria-live="polite"></p><div class="analysis-result hidden" aria-live="polite"></div>
-            </form>
-            <form class="analysis-card" data-analysis-type="password">
-              <label for="passwordInput">Password strength</label><input id="passwordInput" name="password" type="password" placeholder="Enter a password to check" autocomplete="new-password" required maxlength="256" />
-              <button class="primary-btn analysis-submit" type="submit">Analyze password <span>→</span></button><p class="analysis-status" aria-live="polite"></p><div class="analysis-result hidden" aria-live="polite"></div>
-            </form>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M12 2v3m10 7h-3M12 22v-3M2 12h3" /></symbol>
+      <symbol id="icon-cube" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z" /><path d="m3.3 7.8 8.7 5 8.7-5M12 13v8m-4-16 9 5v8" /></symbol>
+      <symbol id="icon-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" /><circle cx="5" cy="18" r="2" /><circle cx="19" cy="18" r="2" /><path d="m11 7-5 9m7-9 5 9M7 18h10" /></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M5 21a7 7 0 0 1 14 0" /></symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v18h18" /><path d="m7 14 4-4 4 3 6-7" /></symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4m0 4h.01" /></symbol>
+      <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M4 5h15a2 2 0 0 1 2 2v13H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13" /><path d="M21 12h-5a2 2 0 0 0 0 4h5" /><path d="M16 14h.01" /></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.9Z" /></symbol>
+      <symbol id="icon-report" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8m-8 4h8" /></symbol>
+    </svg>
+    <div class="enterprise-app">
+      <header class="enterprise-header">
+        <div class="enterprise-brand">
+          <div class="shield-logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 3 41 10v12c0 11-7.5 18.5-17 23C14.5 40.5 7 33 7 22V10L24 3Z" />
+              <path d="m16 23 5 5 11-12" />
+            </svg>
           </div>
-        </section>
+          <div>
+            <strong>CYBERSATHI<span>•</span></strong>
+            <small>AI-Driven Secure Blockchain Network</small>
+          </div>
+        </div>
 
-        <section class="dashboard-grid" id="overviewView">
-          <article class="panel trend-panel"><div class="panel-heading"><div><span class="kicker">Risk movement / sample data</span><h3>Threat pressure</h3></div><span class="panel-tag">Illustrative 24h</span></div><div class="trend-chart" id="trendChart" aria-label="Sample threat pressure chart"></div><div class="chart-axis" id="trendLabels"></div></article>
-          <article class="panel signals-panel"><div class="panel-heading"><div><span class="kicker">Explainability</span><h3>Signals in this snapshot</h3></div><span class="panel-tag" id="signalConfidence">Sample signal score</span></div><div class="signal-list" id="signalList"></div></article>
-          <article class="panel nodes-panel"><div class="panel-heading"><div><span class="kicker">Infrastructure</span><h3>Node health</h3></div><button class="small-btn" data-module="node-management">View all</button></div><div class="node-list" id="nodeList"></div></article>
-          <article class="panel incidents-panel"><div class="panel-heading"><div><span class="kicker">Response queue</span><h3>Active incidents</h3></div><button class="small-btn" data-module="incident-response">Open queue</button></div><div class="incident-list" id="incidentList"></div></article>
-        </section>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation">☰</button>
 
-        <section class="module-view hidden" id="moduleView" aria-live="polite"><div class="module-header"><div><span class="kicker" id="moduleEyebrow">Module</span><h2 id="moduleTitle">Threat intelligence</h2><p id="moduleDescription"></p></div><button class="small-btn" data-module="overview">← Back to overview</button></div><div class="module-metrics" id="moduleMetrics"></div><div class="module-columns"><div class="panel"><div class="panel-heading"><div><span class="kicker">Evidence</span><h3>Relevant signals</h3></div></div><div class="signal-list" id="moduleSignals"></div></div><div class="panel module-actions"><div class="panel-heading"><div><span class="kicker">Operator controls</span><h3>Recommended actions</h3></div></div><div id="moduleActions"></div></div></div></section>
-      </main>
+        <nav class="top-navigation" aria-label="Primary navigation">
+          <button class="top-nav-link active" data-module="overview"><svg class="ui-icon"><use href="#icon-grid" /></svg>Command Center</button>
+          <button class="top-nav-link" data-module="threat-intelligence"><svg class="ui-icon"><use href="#icon-target" /></svg>Threat Intelligence</button>
+          <button class="top-nav-link" data-module="blockchain-explorer"><svg class="ui-icon"><use href="#icon-cube" /></svg>Blockchain</button>
+          <button class="top-nav-link" data-module="node-management"><svg class="ui-icon"><use href="#icon-network" /></svg>Network</button>
+          <button class="top-nav-link" data-module="attack-dna"><svg class="ui-icon"><use href="#icon-chart" /></svg>Analytics</button>
+          <button class="top-nav-link" data-action="generate-report"><svg class="ui-icon"><use href="#icon-report" /></svg>Reports</button>
+        </nav>
+
+        <div class="header-tools">
+          <div class="global-search-wrap">
+            <svg class="ui-icon search-icon" aria-hidden="true"><use href="#icon-search" /></svg>
+            <input id="globalSearch" class="global-search" type="search" placeholder="Search threats, TXN, IP..." autocomplete="off" aria-label="Search threats, transactions, nodes, and alerts" aria-controls="searchResults" aria-expanded="false" />
+            <kbd>Ctrl K</kbd>
+            <div class="search-results hidden" id="searchResults" role="listbox" aria-label="Search results"></div>
+          </div>
+          <button class="header-icon-btn command-shortcut" id="commandToggle" type="button" aria-label="Open command palette">⌘</button>
+          <div class="header-menu-wrap">
+            <button class="header-icon-btn notification-trigger" id="notificationToggle" type="button" aria-label="Open sample notifications" aria-expanded="false">
+              <svg class="ui-icon" aria-hidden="true"><use href="#icon-bell" /></svg><span class="notification-count" id="notificationCount">0</span>
+            </button>
+            <div class="header-dropdown hidden" id="notificationPanel">
+              <div class="dropdown-heading"><strong>Sample alerts</strong><span>DEMO DATA</span></div>
+              <div id="notificationList"></div>
+              <button class="dropdown-link" data-module="incident-response">Open incident response →</button>
+            </div>
+          </div>
+          <div class="header-menu-wrap profile-wrap">
+            <button class="profile-trigger" id="profileToggle" type="button" aria-label="Open demo profile menu" aria-expanded="false">
+              <span class="profile-avatar"><svg class="ui-icon" aria-hidden="true"><use href="#icon-user" /></svg></span><span class="profile-name">Demo Operator</span><span class="profile-chevron">⌄</span>
+            </button>
+            <div class="header-dropdown profile-dropdown hidden" id="profilePanel">
+              <div class="profile-summary"><strong>Demo Operator</strong><small>Local illustrative workspace</small></div>
+              <button class="dropdown-link" data-module="settings">Workspace settings →</button>
+            </div>
+          </div>
+          <button class="header-icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">◐</button>
+          <button class="export-chip" id="reportButton" type="button" aria-label="Export JSON report">JSON <span>↗</span></button>
+          <button class="export-chip secondary" id="pdfButton" type="button" aria-label="Export PDF report">PDF <span>↓</span></button>
+        </div>
+      </header>
+
+      <div class="workspace-shell">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-label">Workspace</div>
+          <nav class="nav-links" aria-label="Security modules">
+            <button class="nav-link active" data-module="overview"><svg class="nav-icon ui-icon"><use href="#icon-grid" /></svg>Dashboard</button>
+            <button class="nav-link" data-module="threat-intelligence"><svg class="nav-icon ui-icon"><use href="#icon-target" /></svg>Threat Intelligence</button>
+            <button class="nav-link" data-module="blockchain-explorer"><svg class="nav-icon ui-icon"><use href="#icon-cube" /></svg>Blockchain Explorer</button>
+            <button class="nav-link" data-module="node-management"><svg class="nav-icon ui-icon"><use href="#icon-network" /></svg>Network Monitoring</button>
+            <button class="nav-link" data-module="attack-investigation"><svg class="nav-icon ui-icon"><use href="#icon-search" /></svg>Attack Investigation</button>
+            <button class="nav-link" data-module="vulnerability-management"><svg class="nav-icon ui-icon"><use href="#icon-alert" /></svg>Vulnerability Management</button>
+            <button class="nav-link" data-module="wallet-intelligence"><svg class="nav-icon ui-icon"><use href="#icon-wallet" /></svg>Wallet Intelligence</button>
+            <button class="nav-link" data-module="incident-response"><svg class="nav-icon ui-icon"><use href="#icon-bell" /></svg>Incident Response</button>
+            <button class="nav-link" data-module="ai-copilot"><svg class="nav-icon ui-icon"><use href="#icon-target" /></svg>AI Security Assistant</button>
+            <button class="nav-link" data-module="attack-dna"><svg class="nav-icon ui-icon"><use href="#icon-chart" /></svg>Attack DNA</button>
+            <button class="nav-link" data-action="generate-report"><svg class="nav-icon ui-icon"><use href="#icon-report" /></svg>Reports &amp; Analytics</button>
+            <button class="nav-link" data-module="settings"><svg class="nav-icon ui-icon"><use href="#icon-settings" /></svg>Settings</button>
+          </nav>
+          <div class="sidebar-status">
+            <div class="sidebar-shield" aria-hidden="true">✓</div>
+            <span class="sidebar-status-label">System Status · DEMO DATA</span>
+            <strong><i class="online-dot demo-dot"></i>Operational (demo)</strong>
+            <span class="uptime-value">Illustrative uptime <b>99.98%</b></span>
+            <div class="sidebar-sparkline" data-sparkline aria-hidden="true"></div>
+            <small>Status values are illustrative; no live chain is connected.</small>
+          </div>
+          <div class="sidebar-footer"><span>POWERED BY CYBERSATHI</span><code>v2.0.0</code></div>
+        </aside>
+
+        <main class="main-panel">
+          <div class="page-toolbar">
+            <div>
+              <span class="kicker">Blockchain security / <span id="breadcrumb">Overview</span></span>
+              <h1 id="pageTitle">Security observatory</h1>
+            </div>
+            <div class="page-toolbar-actions">
+              <span class="last-sync" id="lastSync">Waiting for telemetry</span>
+              <span class="demo-label"><i class="online-dot demo-dot"></i>Sample data</span>
+              <button class="review-btn" data-action="run-scan">Review snapshot <span>→</span></button>
+            </div>
+          </div>
+
+          <div class="status-banner" id="statusBanner" role="status">
+            <span class="status-dot"></span><span id="statusText">Loading illustrative dashboard data...</span>
+          </div>
+
+          <section class="overview-view" id="overviewView">
+            <section class="kpi-grid soc-kpi-grid" aria-label="Security metrics">
+              <article class="soc-kpi cyan">
+                <div class="kpi-icon" aria-hidden="true">◈</div>
+                <div class="kpi-copy">
+                  <span class="kpi-label">Security Score</span>
+                  <div class="kpi-value"><strong id="securityScore">--</strong><small>/100</small></div>
+                  <small class="kpi-caption">DEMO DATA · illustrative posture</small>
+                </div>
+                <div class="kpi-sparkline" data-sparkline aria-hidden="true"></div>
+              </article>
+              <article class="soc-kpi red">
+                <div class="kpi-icon" aria-hidden="true">△</div>
+                <div class="kpi-copy">
+                  <span class="kpi-label">Threats Detected</span>
+                  <div class="kpi-value"><strong id="activeIncidents">--</strong></div>
+                  <small class="kpi-caption">Sample incidents · DEMO DATA</small>
+                </div>
+                <div class="kpi-sparkline" data-sparkline aria-hidden="true"></div>
+              </article>
+              <article class="soc-kpi teal">
+                <div class="kpi-icon" aria-hidden="true">⬡</div>
+                <div class="kpi-copy">
+                  <span class="kpi-label">Blockchain Health</span>
+                  <div class="kpi-value"><strong id="blockchainHealth">--</strong></div>
+                  <small class="kpi-caption">DEMO DATA · illustrative indicator</small>
+                </div>
+                <div class="kpi-sparkline" data-sparkline aria-hidden="true"></div>
+              </article>
+              <article class="soc-kpi purple">
+                <div class="kpi-icon" aria-hidden="true">⌁</div>
+                <div class="kpi-copy">
+                  <span class="kpi-label">Network Traffic</span>
+                  <div class="kpi-value"><strong>4.2 TB/s</strong></div>
+                  <small class="kpi-caption">DEMO DATA · illustrative only</small>
+                </div>
+                <div class="kpi-sparkline" data-sparkline aria-hidden="true"></div>
+              </article>
+            </section>
+
+            <section class="soc-primary-grid" aria-label="Security overview">
+              <article class="soc-panel security-panel">
+                <div class="soc-panel-heading">
+                  <div class="panel-title-group">
+                    <span class="section-icon cyan-icon" aria-hidden="true">⬡</span>
+                    <div><span class="kicker">Posture</span><h2>Security Overview</h2></div>
+                  </div>
+                  <span class="live-pill"><i></i>Demo</span>
+                </div>
+                <div class="security-summary">
+                  <div class="score-ring" id="scoreRing" role="img" aria-label="Security score">
+                    <div><strong id="scoreGaugeValue">--</strong><small>Security score</small></div>
+                  </div>
+                  <div class="posture-stats">
+                    <div><span class="stat-dot teal-dot"></span><span>Blockchain health</span><strong id="blockchainHealthSummary">--</strong></div>
+                    <div><span class="stat-dot cyan-dot"></span><span>Monitored nodes</span><strong id="liveNodes">--</strong></div>
+                    <div><span class="stat-dot orange-dot"></span><span>Flagged wallets</span><strong id="flaggedWallets">--</strong></div>
+                    <div><span class="stat-dot purple-dot"></span><span>Monitored wallets</span><strong id="monitoredWallets">--</strong></div>
+                    <div><span class="stat-dot red-dot"></span><span>Threat posture</span><strong id="threatLevel">--</strong></div>
+                  </div>
+                </div>
+                <span class="kicker capabilities-label">DEMO DATA · illustrated controls</span>
+                <div class="security-capabilities">
+                  <div><span class="capability-icon">✓</span><span>Encryption</span><strong>Active</strong></div>
+                  <div><span class="capability-icon">✓</span><span>Firewall</span><strong>Active</strong></div>
+                  <div><span class="capability-icon">✓</span><span>IDS/IPS</span><strong>Active</strong></div>
+                  <div><span class="capability-icon">✓</span><span>Blockchain</span><strong>Synced</strong></div>
+                  <div><span class="capability-icon">✓</span><span>VPN</span><strong>Active</strong></div>
+                  <div><span class="capability-icon">✓</span><span>Data Integrity</span><strong>Verified</strong></div>
+                </div>
+                <div class="analysis-shortcut">
+                  <span>Prediction confidence</span><strong id="predictionConfidence">--</strong>
+                  <span id="scoreDelta">Illustrative confidence</span>
+                </div>
+              </article>
+
+              <article class="soc-panel analytics-panel">
+                <div class="soc-panel-heading">
+                  <div class="panel-title-group">
+                    <span class="section-icon cyan-icon" aria-hidden="true">▥</span>
+                    <div><span class="kicker">Risk movement / sample data</span><h2>Threat Analytics</h2></div>
+                  </div>
+                  <div class="chart-range-filter" role="group" aria-label="Threat trend date range">
+                    <button class="range-btn active" type="button" data-range="24h" aria-pressed="true">24h</button>
+                    <button class="range-btn" type="button" data-range="7d" aria-pressed="false" title="No seven-day sample data is available">7d</button>
+                    <button class="range-btn" type="button" data-range="30d" aria-pressed="false" title="No 30-day sample data is available">30d</button>
+                  </div>
+                </div>
+                <div class="threat-chart" id="trendChart" aria-label="Sample threat pressure chart"></div>
+                <div class="chart-axis" id="trendLabels"></div>
+                <div class="trend-selection" id="trendSelection" aria-live="polite">Select a chart point · illustrative values</div>
+                <div class="analytics-footer">
+                  <div class="incident-donut" id="incidentDonut" role="img" aria-label="Sample incidents by severity">
+                    <div><strong id="incidentTotal">--</strong><small>Incidents</small></div>
+                  </div>
+                  <div class="severity-legend" id="incidentBreakdown"></div>
+                  <div class="trend-summary">
+                    <span>Top signal</span><strong id="signalConfidence">Sample signal score</strong>
+                    <small>From illustrative telemetry</small>
+                  </div>
+                </div>
+                <details class="sample-signal-details">
+                  <summary>Review underlying sample signals</summary>
+                  <div class="signal-list" id="signalList"></div>
+                </details>
+              </article>
+
+              <article class="soc-panel network-panel">
+                <div class="soc-panel-heading">
+                  <div class="panel-title-group">
+                    <span class="section-icon cyan-icon" aria-hidden="true">⬡</span>
+                    <div><span class="kicker">Illustrative topology</span><h2>Blockchain Network</h2></div>
+                  </div>
+                  <button class="small-btn" data-module="blockchain-explorer">View details <span>→</span></button>
+                </div>
+                <div class="network-map-wrap">
+                  <svg class="network-map" viewBox="0 0 420 250" role="img" aria-label="Illustrative blockchain network topology">
+                    <path class="network-link" d="M210 125 90 55M210 125 330 55M210 125 90 195M210 125 330 195M90 55 330 55M90 195 330 195M90 55 90 195M330 55 330 195" />
+                    <path class="network-link secondary-link" d="m90 55 120 140 120-140M90 195l120-140 120 140" />
+                    <circle class="network-halo" cx="210" cy="125" r="52" />
+                    <g class="network-core" transform="translate(178 92)">
+                      <path d="M32 2 59 13v22c0 18-12 30-27 37C17 65 5 53 5 35V13L32 2Z" />
+                      <path d="m20 35 9 9 17-20" />
+                    </g>
+                    <g class="network-node" transform="translate(68 34)"><rect width="44" height="42" rx="8" /><path d="M12 30V19l10-6 10 6v11M17 30v-7h10v7" /></g>
+                    <g class="network-node" transform="translate(308 34)"><rect width="44" height="42" rx="8" /><path d="M12 30V19l10-6 10 6v11M17 30v-7h10v7" /></g>
+                    <g class="network-node" transform="translate(68 174)"><rect width="44" height="42" rx="8" /><path d="M12 30V19l10-6 10 6v11M17 30v-7h10v7" /></g>
+                    <g class="network-node purple-node" transform="translate(308 174)"><rect width="44" height="42" rx="8" /><path d="M12 30V19l10-6 10 6v11M17 30v-7h10v7" /></g>
+                  </svg>
+                </div>
+                <div class="network-metrics">
+                  <div><span class="metric-marker cyan-dot"></span><small>Live nodes</small><strong id="networkNodeCount">--</strong></div>
+                  <div><span class="metric-marker teal-dot"></span><small>Sampled nodes</small><strong id="sampledNodeCount">--</strong></div>
+                  <div><span class="metric-marker purple-dot"></span><small>Chain health</small><strong id="networkHealth">--</strong></div>
+                </div>
+                <details class="sample-node-details">
+                  <summary>Inspect sampled nodes</summary>
+                  <div class="node-list" id="nodeList"></div>
+                </details>
+              </article>
+            </section>
+
+            <section class="soc-lower-grid" aria-label="Recent security activity">
+              <article class="soc-panel transactions-panel">
+                <div class="soc-panel-heading">
+                  <div class="panel-title-group">
+                    <span class="section-icon cyan-icon" aria-hidden="true">↔</span>
+                    <div><span class="kicker">DEMO DATA · Illustrative only</span><h2>Recent Transactions</h2></div>
+                  </div>
+                  <button class="small-btn" data-module="blockchain-explorer">View all <span>→</span></button>
+                </div>
+                <div class="table-scroll">
+                  <table class="transaction-table">
+                    <caption>Illustrative transactions only · not fetched from a live blockchain.</caption>
+                    <thead>
+                      <tr>
+                        <th><button type="button" data-sort="hash">Hash <span class="sort-indicator">↕</span></button></th>
+                        <th><button type="button" data-sort="route">From → To <span class="sort-indicator">↕</span></button></th>
+                        <th><button type="button" data-sort="amount">Amount <span class="sort-indicator">↕</span></button></th>
+                        <th><button type="button" data-sort="status">Status <span class="sort-indicator">↕</span></button></th>
+                        <th><button type="button" data-sort="time">Time <span class="sort-indicator">↕</span></button></th>
+                      </tr>
+                    </thead>
+                    <tbody id="transactionRows"></tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="soc-panel alerts-panel">
+                <div class="soc-panel-heading">
+                  <div class="panel-title-group">
+                    <span class="section-icon red-icon" aria-hidden="true">♟</span>
+                    <div><span class="kicker">Response queue</span><h2>Security Alerts</h2></div>
+                  </div>
+                  <button class="small-btn" data-module="incident-response">View all <span>→</span></button>
+                </div>
+                <div class="alerts-toolbar">
+                  <span>DEMO DATA · Sample incident queue</span>
+                  <small id="alertResultCount">-- shown</small>
+                  <label for="severityFilter">Filter</label>
+                  <select id="severityFilter" aria-label="Filter alerts by severity">
+                    <option value="all">All</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+                <div class="incident-list" id="incidentList"></div>
+              </article>
+
+              <article class="soc-panel insights-panel">
+                <div class="soc-panel-heading">
+                  <div class="panel-title-group">
+                    <span class="section-icon purple-icon" aria-hidden="true">✦</span>
+                    <div><span class="kicker">Evidence-led summary</span><h2>AI Insights</h2></div>
+                  </div>
+                  <span class="panel-tag">Demo</span>
+                </div>
+                <div class="insight-card">
+                  <div class="insight-emblem" aria-hidden="true">✣</div>
+                  <div><strong id="insightTitle">Loading sample signal</strong><small id="insightScore">Sample score --</small><p id="briefCopy">Loading the sample dashboard snapshot. This console does not connect to a live blockchain.</p></div>
+                  <button class="review-signal" data-module="attack-investigation">Review</button>
+                </div>
+                <div class="insight-foot">
+                  <span class="status-check">✓</span>
+                  <div><strong id="analysisEngineStatus">Checking local analysis service</strong><small id="analysisEngineNote">Health check in progress · no chain connection</small></div>
+                </div>
+                <div class="insight-attribution">Attribution status: <strong id="attributionStatus">Unconfirmed</strong> · sample signals do not confirm identity.</div>
+                <button class="copilot-link" data-module="ai-copilot">Open AI security assistant <span>→</span></button>
+              </article>
+            </section>
+
+            <section class="analysis-workbench" aria-labelledby="analysisTitle">
+              <div class="workbench-heading">
+                <div><span class="kicker accent">Local analysis</span><h2 id="analysisTitle">Check a URL, email, or password</h2><p>Heuristic checks only—not a reputation lookup or a guarantee of safety. Passwords are evaluated by the local service and are never saved.</p></div>
+                <span class="panel-tag">Heuristic rules</span>
+              </div>
+              <div class="analysis-grid">
+                <form class="analysis-card" data-analysis-type="url">
+                  <label for="urlInput">URL safety</label><input id="urlInput" name="url" type="url" placeholder="https://example.com" autocomplete="url" required maxlength="2048" />
+                  <button class="primary-btn analysis-submit" type="submit">Analyze URL <span>→</span></button><p class="analysis-status" aria-live="polite"></p><div class="analysis-result hidden" aria-live="polite"></div>
+                </form>
+                <form class="analysis-card" data-analysis-type="email">
+                  <label for="emailInput">Email reputation</label><input id="emailInput" name="email" type="email" placeholder="name@example.com" autocomplete="email" required maxlength="320" />
+                  <button class="primary-btn analysis-submit" type="submit">Analyze email <span>→</span></button><p class="analysis-status" aria-live="polite"></p><div class="analysis-result hidden" aria-live="polite"></div>
+                </form>
+                <form class="analysis-card" data-analysis-type="password">
+                  <label for="passwordInput">Password strength</label><input id="passwordInput" name="password" type="password" placeholder="Enter a password to check" autocomplete="new-password" required maxlength="256" />
+                  <button class="primary-btn analysis-submit" type="submit">Analyze password <span>→</span></button><p class="analysis-status" aria-live="polite"></p><div class="analysis-result hidden" aria-live="polite"></div>
+                </form>
+              </div>
+            </section>
+          </section>
+
+          <section class="module-view hidden" id="moduleView" aria-live="polite">
+            <div class="module-header"><div><span class="kicker" id="moduleEyebrow">Module</span><h2 id="moduleTitle">Threat intelligence</h2><p id="moduleDescription"></p></div><button class="small-btn" data-module="overview">← Back to overview</button></div>
+            <div class="module-metrics" id="moduleMetrics"></div>
+            <div class="module-columns">
+              <div class="soc-panel"><div class="soc-panel-heading"><div><span class="kicker">Evidence</span><h2>Relevant signals</h2></div></div><div class="signal-list" id="moduleSignals"></div></div>
+              <div class="soc-panel module-actions"><div class="soc-panel-heading"><div><span class="kicker">Operator controls</span><h2>Recommended actions</h2></div></div><div id="moduleActions"></div></div>
+            </div>
+          </section>
+          <section class="settings-view hidden" id="settingsView" aria-labelledby="settingsTitle">
+            <div class="module-header"><div><span class="kicker">Local preferences</span><h2 id="settingsTitle">Workspace Settings</h2><p>These preferences stay in this browser; this demo has no user account or server-side settings.</p></div></div>
+            <div class="settings-card">
+              <label class="settings-option" for="settingsDarkTheme"><span><strong>Dark enterprise theme</strong><small>Use the CYBERSATHI dark color system.</small></span><input id="settingsDarkTheme" type="checkbox" checked /></label>
+              <div class="settings-option"><span><strong>Telemetry mode</strong><small>Illustrative demo data · no live blockchain connection.</small></span><span class="settings-value">DEMO DATA</span></div>
+              <div class="settings-option"><span><strong>Data refresh</strong><small>Dashboard sample refresh interval.</small></span><span class="settings-value">30 seconds</span></div>
+            </div>
+          </section>
+        </main>
+      </div>
     </div>
-    <div class="modal-backdrop hidden" id="commandModal"><div class="command-modal"><div class="modal-heading"><div><span class="kicker">Quick actions</span><h2>Command palette</h2></div><button class="close-btn" id="closeCommand">×</button></div><input id="commandInput" type="search" placeholder="Search an action..." /><div class="command-list"><button data-action="run-scan"><span>◎</span>Review sample snapshot<kbd>⌘ 1</kbd></button><button data-action="isolate-wallet"><span>◌</span>Isolate wallet group<kbd>⌘ 2</kbd></button><button data-action="freeze-node"><span>▣</span>Prepare node freeze<kbd>⌘ 3</kbd></button><button data-action="escalate-incident"><span>!</span>Escalate priority incident<kbd>⌘ 4</kbd></button><button data-action="generate-report"><span>↗</span>Export security report<kbd>⌘ 5</kbd></button></div></div></div>
+
+    <div class="modal-backdrop hidden" id="commandModal">
+      <div class="command-modal">
+        <div class="modal-heading"><div><span class="kicker">Quick actions</span><h2>Command palette</h2></div><button class="close-btn" id="closeCommand" type="button">×</button></div>
+        <input id="commandInput" type="search" placeholder="Search an action..." />
+        <div class="command-list">
+          <button data-action="run-scan"><span>◎</span>Review sample snapshot<kbd>⌘ 1</kbd></button>
+          <button data-action="isolate-wallet"><span>◌</span>Isolate wallet group<kbd>⌘ 2</kbd></button>
+          <button data-action="freeze-node"><span>▣</span>Prepare node freeze<kbd>⌘ 3</kbd></button>
+          <button data-action="escalate-incident"><span>!</span>Escalate priority incident<kbd>⌘ 4</kbd></button>
+          <button data-action="generate-report"><span>↗</span>Export security report<kbd>⌘ 5</kbd></button>
+        </div>
+      </div>
+    </div>
     <div class="toast hidden" id="toast"></div>
     <button class="shravi-launcher" id="shraviLauncher" type="button" aria-label="Open Shravi.ai assistant"><span>✦</span><strong>Shravi.ai</strong></button>
-    <aside class="shravi-panel hidden" id="shraviPanel" aria-label="Shravi.ai assistant"><div class="shravi-header"><div><span class="kicker accent">Security copilot</span><h2>Shravi.ai</h2><small>Evidence-led answers for your SOC</small></div><button class="close-btn" id="closeShravi" type="button">×</button></div><div class="shravi-quick"><button type="button" data-shravi-prompt="Why is the security score high?">Explain score</button><button type="button" data-shravi-prompt="What should I fix first?">Prioritize fixes</button><button type="button" data-shravi-prompt="What evidence identifies an attacker?">Attribution evidence</button></div><div class="shravi-messages" id="shraviMessages"><div class="shravi-message assistant">Hi, I’m Shravi.ai. I connect every answer to current telemetry, confidence, evidence, and next steps.</div></div><form class="shravi-form" id="shraviForm"><input id="shraviInput" autocomplete="off" placeholder="Ask about the current posture..." /><button type="submit" aria-label="Send message">↑</button></form></aside>
-    <script src="/static/app.js?v=20261029-1"></script>
+    <aside class="shravi-panel hidden" id="shraviPanel" aria-label="Shravi.ai assistant">
+      <div class="shravi-header"><div><span class="kicker accent">Security copilot</span><h2>Shravi.ai</h2><small>Evidence-led answers for your SOC</small></div><button class="close-btn" id="closeShravi" type="button">×</button></div>
+      <div class="shravi-quick"><button type="button" data-shravi-prompt="Why is the security score high?">Explain score</button><button type="button" data-shravi-prompt="What should I fix first?">Prioritize fixes</button><button type="button" data-shravi-prompt="What evidence identifies an attacker?">Attribution evidence</button></div>
+      <div class="shravi-messages" id="shraviMessages"><div class="shravi-message assistant">Hi, I’m Shravi.ai. I connect every answer to current telemetry, confidence, evidence, and next steps.</div></div>
+      <form class="shravi-form" id="shraviForm"><input id="shraviInput" autocomplete="off" placeholder="Ask about the current posture..." /><button type="submit" aria-label="Send message">↑</button></form>
+    </aside>
+    <script src="/static/app.js?v=20261202-3"></script>
   </body>
 </html>
